@@ -325,20 +325,6 @@ footer{background:transparent !important;padding:16px 16px 0 !important}
  .nav{width:calc(100% - 24px) !important;top:12px !important;padding:6px 6px 6px 16px !important}
  .nav .brand svg{height:22px !important}
  .nav .cta{padding:10px 16px !important;font-size:13px}
- .mtoggle{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:inherit;cursor:pointer;margin-left:6px;flex:none}
- .nav.solid .mtoggle{background:var(--soft)}
- .mtoggle i{display:block;width:16px;height:1.6px;background:currentColor;position:relative;transition:transform .3s,background .3s}
- .mtoggle i::before,.mtoggle i::after{content:"";position:absolute;left:0;width:16px;height:1.6px;background:currentColor;transition:transform .3s}
- .mtoggle i::before{top:-5px}.mtoggle i::after{top:5px}
- .nav.open .mtoggle i{background:transparent}
- .nav.open .mtoggle i::before{transform:translateY(5px) rotate(45deg)}
- .nav.open .mtoggle i::after{transform:translateY(-5px) rotate(-45deg)}
- .navr{display:flex;align-items:center}
- .mmenu{display:block;position:fixed;left:12px;right:12px;top:70px;z-index:49;background:#fff;color:var(--ink);border-radius:20px;padding:10px;box-shadow:0 24px 60px rgba(15,26,21,.2);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s,transform .25s}
- .mmenu.open{opacity:1;transform:none;pointer-events:auto}
- .mmenu a{display:flex;justify-content:space-between;align-items:center;font-size:19px;padding:15px 14px;border-bottom:1px solid var(--line)}
- .mmenu a:last-child{border-bottom:0;margin-top:8px;background:var(--lime);border-radius:14px;font-weight:600;font-size:16px;justify-content:center}
- .mmenu a span{color:var(--muted);font-size:13px}
  /* hero */
  .hero{height:auto !important;min-height:100svh !important;display:flex;flex-direction:column;justify-content:flex-end}
  .hero .inner{position:relative !important;bottom:auto !important;padding:112px 0 28px}
@@ -418,12 +404,40 @@ html.lite .proc .pimg img,html.lite .ctain .bg,html.lite .caps .bg{top:0 !import
 .gl-b{background:var(--lime) !important}
 .mk .tl{background:rgba(15,26,21,.85) !important}
 .nav{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.plx,#heroBg{will-change:transform}
+.plx,#heroBg{will-change:translate}
 .reveal{clip-path:none !important;opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1) !important}
 .reveal.in{opacity:1;transform:none}
 html.lite .reveal{opacity:1 !important;transform:none !important}
 html.lite .map .dots{clip-path:none;transition:none}
 @media (prefers-reduced-motion:reduce){.map .dots{clip-path:none}.reveal{opacity:1;transform:none}}
+@media (max-width:900px){
+ .mtoggle{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:inherit;cursor:pointer;margin-left:6px;flex:none}
+ .nav.solid .mtoggle{background:var(--soft)}
+ .mtoggle i{display:block;width:16px;height:1.6px;background:currentColor;position:relative;transition:transform .3s,background .3s}
+ .mtoggle i::before,.mtoggle i::after{content:"";position:absolute;left:0;width:16px;height:1.6px;background:currentColor;transition:transform .3s}
+ .mtoggle i::before{top:-5px}.mtoggle i::after{top:5px}
+ .nav.open .mtoggle i{background:transparent}
+ .nav.open .mtoggle i::before{transform:translateY(5px) rotate(45deg)}
+ .nav.open .mtoggle i::after{transform:translateY(-5px) rotate(-45deg)}
+ .navr{display:flex;align-items:center}
+ .mmenu{display:block;position:fixed;left:12px;right:12px;top:70px;z-index:49;background:#fff;color:var(--ink);border-radius:20px;padding:10px;box-shadow:0 24px 60px rgba(15,26,21,.2);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s,transform .25s}
+ .mmenu.open{opacity:1;transform:none;pointer-events:auto}
+ .mmenu a{display:flex;justify-content:space-between;align-items:center;font-size:19px;padding:15px 14px;border-bottom:1px solid var(--line)}
+ .mmenu a:last-child{border-bottom:0;margin-top:8px;background:var(--lime);border-radius:14px;font-weight:600;font-size:16px;justify-content:center}
+ .mmenu a span{color:var(--muted);font-size:13px}
+ .mmenu{visibility:hidden;transition:opacity .25s,transform .25s,visibility 0s .25s}
+ .mmenu.open{visibility:visible;transition:opacity .25s,transform .25s}
+}
+
+/* hero sizing: grows instead of overlapping the nav */
+.hero{height:auto !important;min-height:max(720px,100vh);min-height:max(720px,100svh);display:flex;flex-direction:column;justify-content:flex-end}
+.hero .inner{position:relative !important;bottom:auto !important;padding:132px 0 56px}
+@media (max-width:760px){.hero{min-height:100svh}.hero .inner{padding:112px 0 28px}}
+
+@media (max-width:1180px) and (min-width:761px){.mk .tl{left:50% !important;top:auto !important;bottom:-38px;transform:translateX(-50%) !important;font-size:12px}}
+
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:8px}
+.fin a:focus-visible,.fin button:focus-visible{outline-color:var(--lime)}
 </style>
 </head>
 <body>
@@ -449,10 +463,10 @@ html.lite .map .dots{clip-path:none;transition:none}
    </div>
   </div>
   <div class="stats">
-   <div class="stat img rv" style="transition-delay:.7s"><img loading="lazy" decoding="async" src="images/photo-2.jpg" srcset="images/photo-2-m.jpg 1200w, images/photo-2.jpg 2000w" sizes="(max-width:760px) 100vw, 60vw" alt="Aerial view of a solar farm"><span class="tag" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 9 L9 3 M4 3 H9 V8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
-   <div class="stat rv" style="transition-delay:.8s"><div class="k">Installed capacity</div><div class="v"><span data-count="4">0</span><small>GW</small></div></div>
-   <div class="stat rv" style="transition-delay:.9s"><div class="k">Operating sites</div><div class="v"><span data-count="35">0</span></div></div>
-   <div class="stat rv" style="transition-delay:1s"><div class="k">Countries</div><div class="v"><span data-count="8">0</span></div></div>
+   <div class="stat img rv" style="transition-delay:.7s"><img decoding="async" src="images/photo-2-m.jpg" width="1200" height="899" alt="Aerial view of a solar farm"><span class="tag" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 9 L9 3 M4 3 H9 V8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+   <div class="stat rv" style="transition-delay:.8s"><div class="k">Installed capacity</div><div class="v"><span data-count="4">4</span><small>GW</small></div></div>
+   <div class="stat rv" style="transition-delay:.9s"><div class="k">Operating sites</div><div class="v"><span data-count="35">35</span></div></div>
+   <div class="stat rv" style="transition-delay:1s"><div class="k">Countries</div><div class="v"><span data-count="8">8</span></div></div>
   </div>
  </div></div>
  <div class="scrollcue" aria-hidden="true"></div>
@@ -493,17 +507,17 @@ html.lite .map .dots{clip-path:none;transition:none}
   </div>
   <div class="svc rv">
    <div class="t"><b>Core services</b><span>8 disciplines</span></div>
-   <div class="chips" id="chips" role="tablist" aria-label="Services">
-    <button class="on" data-d="Ground-mount solar from land assessment and yield modeling through procurement, construction and grid connection.">Utility-scale solar</button>
-    <button data-d="Onshore wind from resource measurement and turbine layout through construction and lifetime performance tracking.">Onshore wind</button>
-    <button data-d="Distributed rooftop systems designed, installed and maintained to the same standard as our utility-scale sites.">Rooftop solar</button>
-    <button data-d="Interconnection studies and coordination with system operators until each project is cleared to deliver.">Grid integration</button>
-    <button data-d="Long-term land agreements with landowners, written to last as long as the asset itself.">Site control</button>
-    <button data-d="Environmental and technical surveys, permit applications and close work with local authorities.">Permitting</button>
-    <button data-d="Procurement, civil and electrical works, and commissioning, managed against schedule, budget and safety targets.">Construction</button>
-    <button data-d="Monitoring, preventive maintenance and optimization with regional operators and maintenance partners.">Operations &amp; maintenance</button>
+   <div class="chips" id="chips" role="group" aria-label="Services">
+    <button type="button" class="on" aria-pressed="true" data-d="Ground-mount solar from land assessment and yield modeling through procurement, construction and grid connection.">Utility-scale solar</button>
+    <button type="button" aria-pressed="false" data-d="Onshore wind from resource measurement and turbine layout through construction and lifetime performance tracking.">Onshore wind</button>
+    <button type="button" aria-pressed="false" data-d="Distributed rooftop systems designed, installed and maintained to the same standard as our utility-scale sites.">Rooftop solar</button>
+    <button type="button" aria-pressed="false" data-d="Interconnection studies and coordination with system operators until each project is cleared to deliver.">Grid integration</button>
+    <button type="button" aria-pressed="false" data-d="Long-term land agreements with landowners, written to last as long as the asset itself.">Site control</button>
+    <button type="button" aria-pressed="false" data-d="Environmental and technical surveys, permit applications and close work with local authorities.">Permitting</button>
+    <button type="button" aria-pressed="false" data-d="Procurement, civil and electrical works, and commissioning, managed against schedule, budget and safety targets.">Construction</button>
+    <button type="button" aria-pressed="false" data-d="Monitoring, preventive maintenance and optimization with regional operators and maintenance partners.">Operations &amp; maintenance</button>
    </div>
-   <p class="desc" id="desc">Ground-mount solar from land assessment and yield modeling through procurement, construction and grid connection.</p>
+   <p class="desc" id="desc" aria-live="polite">Ground-mount solar from land assessment and yield modeling through procurement, construction and grid connection.</p>
    <div class="foot"><div>Design life<b>25+ years</b></div><div>Installed<b>4 GW</b></div><div>Coverage<b>US · Europe</b></div></div>
   </div>
  </div>
@@ -623,7 +637,7 @@ html.lite .map .dots{clip-path:none;transition:none}
     <div><h4>Headquarters</h4><span>3401 Enterprise Parkway, Suite 340</span><span>Beachwood, OH 44122</span><h4 style="margin-top:22px">Contact</h4><a href="mailto:info@kglgreen.com">info@kglgreen.com</a></div>
     <div><h4>News and updates</h4><form class="news" id="news" name="newsletter" method="POST"><input type="hidden" name="form-name" value="newsletter"><label for="em" style="position:absolute;left:-9999px">Email address</label><input id="em" name="email" type="email" placeholder="Your email address" required><button type="submit">Subscribe ↗</button></form></div>
    </div>
-   <div class="fbar"><span>© 2026 KGL Green Energy. All rights reserved.</span><span><a href="#top">Accessibility statement</a><a href="#top">Privacy policy</a><a href="#top" class="totop">Back to top ↑</a></span></div>
+   <div class="fbar"><span>© <span id="yr">2026</span> KGL Green Energy. All rights reserved.</span><span><a href="accessibility.html">Accessibility statement</a><a href="privacy.html">Privacy policy</a><a href="#top" class="totop">Back to top ↑</a></span></div>
   </div>
  </div>
 </footer>
@@ -644,15 +658,18 @@ checkClips();addEventListener('scroll',checkClips,{passive:true});
 // hero content in on load
 requestAnimationFrame(function(){document.querySelectorAll('.hero .rv,.hero .words').forEach(function(e){e.classList.add('in');});});
 // counters
-function count(e){var to=+e.dataset.count,t0=null;function st(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1800,1);p=1-Math.pow(1-p,3);e.textContent=Math.round(to*p);if(p<1)requestAnimationFrame(st);}if(reduce){e.textContent=to;}else{setTimeout(function(){requestAnimationFrame(st);},900);}}
-document.querySelectorAll('[data-count]').forEach(count);
+function count(e){var to=+e.dataset.count,t0=null;if(reduce)return;e.textContent='0';function st(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1800,1);p=1-Math.pow(1-p,3);e.textContent=Math.round(to*p);if(p<1)requestAnimationFrame(st);}setTimeout(function(){requestAnimationFrame(st);},e.closest('.hero')?900:150);}
+var cio=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){cio.unobserve(x.target);count(x.target);}});},{threshold:.4});
+document.querySelectorAll('[data-count]').forEach(function(e){cio.observe(e);});
 // chips
 var chips=document.querySelectorAll('#chips button'),desc=document.getElementById('desc'),auto;
-chips.forEach(function(b,i){b.style.transitionDelay=(i*60)+'ms';b.addEventListener('click',function(){pick(i);clearInterval(auto);});});
-function pick(i){chips.forEach(function(c,n){c.classList.toggle('on',n===i);c.setAttribute('aria-selected',n===i);});desc.style.opacity=0;setTimeout(function(){desc.textContent=chips[i].dataset.d;desc.style.opacity=1;},200);}
-var ci=0;auto=setInterval(function(){ci=(ci+1)%chips.length;pick(ci);},4500);
+chips.forEach(function(b,i){b.style.transitionDelay=(i*60)+'ms';b.addEventListener('click',function(){ci=i;pick(i);clearInterval(auto);auto=null;stopped=true;});});
+function pick(i){chips.forEach(function(c,n){c.classList.toggle('on',n===i);c.setAttribute('aria-pressed',n===i);});desc.style.opacity=0;setTimeout(function(){desc.textContent=chips[i].dataset.d;desc.style.opacity=1;},200);}
+var ci=0,stopped=reduce;function run(){if(!auto&&!stopped)auto=setInterval(function(){ci=(ci+1)%chips.length;pick(ci);},4500);}function halt(){clearInterval(auto);auto=null;}
+var svc=document.getElementById('chips');new IntersectionObserver(function(es){es.forEach(function(x){x.isIntersecting?run():halt();});}).observe(svc);
+svc.addEventListener('focusin',function(){halt();stopped=true;});
 // newsletter
-document.getElementById('news').addEventListener('submit',function(e){e.preventDefault();var f=this,b=f.querySelector('button');b.textContent='Sending';(window.kglSend||function(f,d){d(true)})(f,function(ok){b.textContent=ok?'Subscribed ✓':'Try again';if(ok)f.reset();});});
+document.getElementById('news').addEventListener('submit',function(e){e.preventDefault();var f=this,b=f.querySelector('button');b.textContent='Sending';(window.kglSend||function(f,d){d(true)})(f,function(ok){b.textContent=ok?'Subscribed ✓':'Try again ↗';if(ok)f.reset();else setTimeout(function(){b.textContent='Subscribe ↗';},4000);});});
 // giant letters stagger
 
 // map reveal
@@ -666,12 +683,12 @@ function frame(){var y=scrollY,H=document.documentElement.scrollHeight-innerHeig
  var sol=y>innerHeight*0.85;if(nav.classList.contains('solid')!==sol&&!nav.classList.contains('open'))nav.classList.toggle('solid',sol);
  if(!reduce){
   var LITE=document.documentElement.classList.contains('lite');
-  if(!LITE&&y<innerHeight*1.2)hero.style.transform='translate3d(0,'+(y*0.3).toFixed(1)+'px,0)';
+  if(!LITE&&y<innerHeight*1.2)hero.style.translate='0 '+(y*0.3).toFixed(1)+'px';
   var vh=innerHeight,reads=[];
   if(!LITE)plx.forEach(function(img){var box=img.parentNode.getBoundingClientRect();if(box.bottom<0||box.top>vh)return;reads.push([img,(box.top+box.height/2-vh/2)/vh*-(+(img.dataset.amt||70))]);});
   var r=stepsBox.getBoundingClientRect();var p=Math.max(0,Math.min(1,(vh*0.65-r.top)/r.height));
   var lit=steps.map(function(s){return s.getBoundingClientRect().top<vh*0.68;});
-  reads.forEach(function(a){a[0].style.transform='translate3d(0,'+a[1].toFixed(1)+'px,0)';});
+  reads.forEach(function(a){a[0].style.translate='0 '+a[1].toFixed(1)+'px';});
   fill.style.transform='scaleY('+p+')';
   steps.forEach(function(s,i){if(s.classList.contains('lit')!==lit[i])s.classList.toggle('lit',lit[i]);});
  }
@@ -685,18 +702,20 @@ if(reduce)steps.forEach(function(s){s.classList.add('lit');});
 <script>
 (function(){
 var who=document.querySelectorAll('#who button');who.forEach(function(b){b.addEventListener('click',function(){who.forEach(function(x){x.classList.toggle('on',x===b);});document.getElementById('role').value=b.textContent;});});
-function send(f,done){var d={};new FormData(f).forEach(function(v,k){if(k!=='form-name'&&k!=='company_website')d[k]=v;});if((f.querySelector('[name=company_website]')||{}).value){done(true);return;}d._subject=f.id==='news'?'New newsletter signup, kglgreen.com':'New inquiry from kglgreen.com';d._template='table';fetch('https://formsubmit.co/ajax/info@kglgreen.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;done(true);}).catch(function(){done(false);});}
+function send(f,done){var d={};new FormData(f).forEach(function(v,k){if(k!=='form-name'&&k!=='company_website')d[k]=v;});if((f.querySelector('[name=company_website]')||{}).value){done(true);return;}d._subject=f.id==='news'?'New newsletter signup, kglgreen.com':'New inquiry from kglgreen.com';d._template='table';fetch('https://formsubmit.co/ajax/info@kglgreen.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){done(!j||String(j.success)!=='false');}).catch(function(){done(false);});}
 var f=document.getElementById('cform');f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('.sub');b.disabled=true;b.firstChild.textContent='Sending ';send(f,function(ok){if(ok){b.firstChild.textContent='Thanks, we will be in touch ';f.reset();}else{b.disabled=false;b.firstChild.textContent='Please try again or email us ';}});});
 window.kglSend=send;
 })();
 </script>
 <script>
-(function(){var n=document.querySelector('.nav'),b=document.querySelector('.mtoggle'),m=document.getElementById('mmenu');
-function set(o){n.classList.toggle('open',o);m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');if(o)n.classList.add('solid');}
+(function(){var n=document.querySelector('.nav'),b=document.querySelector('.mtoggle'),m=document.getElementById('mmenu'),y0=0;
+function set(o){n.classList.toggle('open',o);m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');if(o){y0=scrollY;n.classList.add('solid');}else{n.classList.toggle('solid',scrollY>innerHeight*0.85);}}
 b.addEventListener('click',function(){set(!m.classList.contains('open'));});
 m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
-window.addEventListener('scroll',function(){if(m.classList.contains('open'))set(false);},{passive:true});})();
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus();}});
+document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target)&&!n.contains(e.target))set(false);});
+window.addEventListener('scroll',function(){if(m.classList.contains('open')&&Math.abs(scrollY-y0)>60)set(false);},{passive:true});})();
 </script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 </body>
 </html>
