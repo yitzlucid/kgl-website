@@ -450,6 +450,9 @@ html.lite .map .dots{clip-path:none;transition:none}
 
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:8px}
 .fin a:focus-visible,.fin button:focus-visible{outline-color:var(--lime)}
+
+/* hero stats stay on the right when they wrap under the text */
+@media (min-width:761px){.hero .stats{margin-left:auto}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.kglgreen.com/#org","name":"KGL Green Energy","alternateName":"KGL","url":"https://www.kglgreen.com/","logo":{"@type":"ImageObject","url":"https://www.kglgreen.com/images/kgl-logo.png","width":1200,"height":360},"image":"https://www.kglgreen.com/images/og.jpg","email":"info@kglgreen.com","description":"Developer, builder and long-term operator of utility-scale solar, onshore wind and rooftop solar assets in the United States and Europe.","address":{"@type":"PostalAddress","streetAddress":"3401 Enterprise Parkway, Suite 340","addressLocality":"Beachwood","addressRegion":"OH","postalCode":"44122","addressCountry":"US"},"areaServed":[{"@type":"Country","name":"United States"},{"@type":"Place","name":"Europe"}],"knowsAbout":["Utility-scale solar","Onshore wind","Rooftop solar","Grid interconnection","Renewable energy project development","Operations and maintenance"],"contactPoint":{"@type":"ContactPoint","contactType":"business development","email":"info@kglgreen.com","areaServed":["US","Europe"],"availableLanguage":"English"}},{"@type":"WebSite","@id":"https://www.kglgreen.com/#website","url":"https://www.kglgreen.com/","name":"KGL Green Energy","publisher":{"@id":"https://www.kglgreen.com/#org"},"inLanguage":"en-US"}]}</script>
 </head>
@@ -671,7 +674,7 @@ checkClips();addEventListener('scroll',checkClips,{passive:true});
 // hero content in on load
 requestAnimationFrame(function(){document.querySelectorAll('.hero .rv,.hero .words').forEach(function(e){e.classList.add('in');});});
 // counters
-function count(e){var to=+e.dataset.count,t0=null;if(reduce)return;e.textContent='0';function st(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1800,1);p=1-Math.pow(1-p,3);e.textContent=Math.round(to*p);if(p<1)requestAnimationFrame(st);}setTimeout(function(){requestAnimationFrame(st);},e.closest('.hero')?900:150);}
+function count(e){var to=+e.dataset.count,t0=null;if(reduce)return;e.textContent='0';function st(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1800,1);p=1-Math.pow(1-p,3);e.textContent=Math.round(to*p);if(p<1)requestAnimationFrame(st);}setTimeout(function(){requestAnimationFrame(st);},(e.closest('.hero')&&performance.now()<1500)?900:100);}
 var cio=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){cio.unobserve(x.target);count(x.target);}});},{threshold:.4});
 document.querySelectorAll('[data-count]').forEach(function(e){cio.observe(e);});
 // chips
